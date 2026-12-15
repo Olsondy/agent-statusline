@@ -29,7 +29,7 @@ docs/notes.md          What each number means and why it is built this way
 Requires Node.js 18+ and git; Codex CLI 0.171+ for the Codex part.
 
 ```sh
-git clone git@github.com:Olsondy/agent-statusline.git
+git clone https://github.com/Olsondy/agent-statusline.git
 cd agent-statusline
 node install.js            # or --claude / --codex
 ```

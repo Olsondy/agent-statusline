@@ -29,7 +29,7 @@ docs/notes.md          各项数字的含义和设计取舍
 需要 Node.js 18+ 和 git；Codex 部分需要 Codex CLI 0.171+。
 
 ```sh
-git clone git@github.com:Olsondy/agent-statusline.git
+git clone https://github.com/Olsondy/agent-statusline.git
 cd agent-statusline
 node install.js            # 或 --claude / --codex
 ```
