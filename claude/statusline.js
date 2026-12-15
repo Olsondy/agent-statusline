@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Claude Code status line (two lines):
 //   project │ branch │ model
-//   context │ cost │ 5h / 7d quota
+//   context │ tokens │ cost │ 5h / 7d quota
 const { execFileSync } = require('child_process')
 const path = require('path')
 
@@ -68,6 +68,8 @@ const render = d => {
   const filled = Math.min(10, Math.round(pct / 10))
   const bar = c(color, '█'.repeat(filled)) + dim('░'.repeat(10 - filled))
   usage.push(`${bar} ${c(color, `${pct}%`)} ${dim(fmt(used))}`)
+
+  usage.push(`${dim('↑')}${fmt(cw.total_input_tokens)} ${dim('↓')}${fmt(cw.total_output_tokens)}`)
 
   const cost = d.cost?.total_cost_usd
   if (Number.isFinite(cost)) usage.push(c('33', `$${cost.toFixed(2)}`))
