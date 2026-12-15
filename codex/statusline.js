@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Codex statusline provider (MCP over stdio), two lines:
-//   model │ cost │ 5h / 7d quota
-//   project │ branch │ context │ tokens
+//   project │ branch │ model
+//   context │ tokens │ cost │ 5h / 7d quota
 const { execFileSync } = require('child_process')
 const path = require('path')
 const readline = require('readline')
@@ -71,16 +71,16 @@ const render = state => {
   const limit = (state.account?.rate_limits || []).find(l => l.primary_limit || l.secondary_limit) || {}
   const limits = [quota('5h', limit.primary_limit), quota('7d', limit.secondary_limit)].filter(Boolean)
 
-  const top = joinRow([
-    { type: 'bold', children: [t(modelName, 'status-model')] },
-    Number.isFinite(cost) ? t(`$${cost.toFixed(2)}`, 'yellow') : null,
-    limits.length ? { type: 'row', props: { gap: 1 }, children: limits } : null,
-  ])
-
   const cwd = thread.workspace?.cwd || process.cwd()
   const root = git(cwd, ['rev-parse', '--show-toplevel']) || cwd
   const branch = git(cwd, ['branch', '--show-current']) || git(cwd, ['rev-parse', '--short', 'HEAD'])
   const dirty = branch && git(cwd, ['status', '--porcelain', '--untracked-files=no'])
+
+  const top = joinRow([
+    t(path.basename(root), 'magenta'),
+    branch ? { type: 'text', children: [t(`⎇ ${branch}`, 'status-branch'), dirty ? t('*', 'yellow') : ''] } : null,
+    { type: 'bold', children: [t(modelName, 'status-model')] },
+  ])
 
   const ctx = usage.context || {}
   const size = ctx.context_window_size || 0
@@ -91,8 +91,6 @@ const render = state => {
 
   const total = usage.total
   const bottom = joinRow([
-    t(path.basename(root), 'magenta'),
-    branch ? { type: 'text', children: [t(`⎇ ${branch}`, 'status-branch'), dirty ? t('*', 'yellow') : ''] } : null,
     {
       type: 'text',
       children: [t('█'.repeat(filled), color), dim('░'.repeat(10 - filled)), ' ', t(`${pct}%`, color), ' ', dim(fmt(used))],
@@ -100,6 +98,8 @@ const render = state => {
     total
       ? { type: 'text', children: [dim('↑'), fmt(total.total_input_tokens), ' ', dim('↓'), fmt(total.output_tokens)] }
       : null,
+    Number.isFinite(cost) ? t(`$${cost.toFixed(2)}`, 'yellow') : null,
+    limits.length ? { type: 'row', props: { gap: 2 }, children: limits } : null,
   ])
 
   return { type: 'col', props: { gap: 0 }, children: [top, bottom] }
