@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Claude Code status line (two lines):
-//   project │ branch │ model
+//   project │ branch │ model · effort
 //   context │ tokens │ cost │ 5h / 7d quota
 const { execFileSync } = require('child_process')
 const path = require('path')
@@ -57,7 +57,8 @@ const render = d => {
   }
 
   const model = (d.model?.display_name || d.model?.id || '?').replace(' context)', ')')
-  where.push(c('1;36', model))
+  const effort = d.effort?.level
+  where.push(c('1;36', model) + (effort ? dim(` · ${effort}`) : ''))
 
   const cw = d.context_window || {}
   const u = cw.current_usage || {}

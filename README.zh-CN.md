@@ -5,11 +5,11 @@
 给 [Claude Code](https://docs.claude.com/en/docs/claude-code) 和 [Codex CLI](https://github.com/openai/codex) 用的两行状态栏，两边布局一致。窄终端也放得下，项目名不会被截掉。
 
 ```
-my-project │ ⎇ main* │ Opus 5.5 (1M)
+my-project │ ⎇ main* │ Opus 5.5 (1M) · high
 █░░░░░░░░░ 12% 47.4k │ ↑47.4k ↓779 │ $1.23 │ 5h 23% ↻3h2m  7d 45% ↻3d14h
 ```
 
-- **第一行**：项目名、git 分支（`*` 表示有未提交改动）、模型
+- **第一行**：项目名、git 分支（`*` 表示有未提交改动）、模型与推理强度（effort）
 - **第二行**：上下文占用、本次会话累计输入 / 输出 token、本次会话费用、5 小时 / 每周配额及重置倒计时
 
 没有数据的项会自动隐藏，比如用 API key 时的配额。

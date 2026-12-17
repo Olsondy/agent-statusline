@@ -5,11 +5,11 @@ English | [简体中文](README.zh-CN.md)
 A two-line status line for [Claude Code](https://docs.claude.com/en/docs/claude-code) and [Codex CLI](https://github.com/openai/codex), with the same layout in both. It fits narrow terminals, so the project name is never cut off.
 
 ```
-my-project │ ⎇ main* │ Opus 5.5 (1M)
+my-project │ ⎇ main* │ Opus 5.5 (1M) · high
 █░░░░░░░░░ 12% 47.4k │ ↑47.4k ↓779 │ $1.23 │ 5h 23% ↻3h2m  7d 45% ↻3d14h
 ```
 
-- **Line 1**: project, git branch (`*` = uncommitted changes), model
+- **Line 1**: project, git branch (`*` = uncommitted changes), model and reasoning effort
 - **Line 2**: context window usage, session input / output tokens, session cost, 5-hour / weekly quota with reset countdown
 
 Fields with no data (for example quota when using an API key) are hidden.
